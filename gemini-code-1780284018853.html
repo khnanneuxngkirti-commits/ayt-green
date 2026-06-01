@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AYT Green Together - ระบบสะสมแต้ม</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Sarabun', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen pb-20">
+
+    <!-- Header สไตล์ AYT Green -->
+    <header class="bg-gradient-to-r from-emerald-700 to-green-600 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-md mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <span class="font-bold text-lg tracking-wider">AYT GREEN</span>
+                <span class="text-xs bg-emerald-800 px-2 py-0.5 rounded-full border border-emerald-500">TOGETHER</span>
+            </div>
+            <!-- ส่วนแสดงแต้มจำลอง -->
+            <div class="bg-white/20 px-3 py-1 rounded-full flex items-center space-x-1.5">
+                <i class="fa-solid fa-leaf text-yellow-300"></i>
+                <span class="font-semibold text-sm">แต้มของคุณ: <span id="user-points" class="text-yellow-300 font-bold">12</span> แต้ม</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- พื้นที่แสดงเนื้อหาแต่ละหน้าจอ (Main Content Container) -->
+    <main class="max-w-md mx-auto p-4">
+        
+        <!-- ================= หน้าที่ 1: หน้าแรก (Home) ================= -->
+        <section id="page-home" class="space-y-4">
+            <!-- บอร์ดต้อนรับผู้ใช้งาน -->
+            <div class="bg-gradient-to-br from-green-50 to-emerald-100 p-5 rounded-2xl border border-green-200 shadow-sm text-center">
+                <h2 class="text-xl font-bold text-emerald-800 mb-1">ยินดีต้อนรับ พนักงาน AYT Factory ทุกคน</h2>
+                <p class="text-xs text-gray-600 mb-4">ร่วมสร้างโรงงานสีเขียว ลดการใช้แก้วพลาสติกแบบใช้ครั้งเดียว</p>
+                
+                <div class="bg-white p-4 rounded-xl shadow-sm inline-block w-full">
+                    <p class="text-sm text-gray-500">สถานะการลดขยะของคุณเดือนนี้</p>
+                    <p class="text-3xl font-bold text-emerald-600 my-1">12 <span class="text-sm font-normal text-gray-600">ครั้ง</span></p>
+                    <p class="text-xs text-gray-400">เทียบเท่าการลดก๊าซเรือนกระจกได้ 0.42 kgCO₂e</p>
+                </div>
+            </div>
+
+            <!-- เงื่อนไขสิทธิประโยชน์ (สรุปจากโปสเตอร์) -->
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+                <h3 class="font-semibold text-gray-800 mb-3 flex items-center"><i class="fa-solid fa-gift text-emerald-500 mr-2"></i> สิทธิประโยชน์การสะสมแต้ม</h3>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="p-3 bg-gray-50 rounded-xl border border-gray-100 text-center">
+                        <span class="text-xs bg-emerald-600 text-white px-2 py-0.5 rounded-full font-bold">10 แต้ม</span>
+                        <p class="text-sm font-semibold mt-2 text-gray-700">รับส่วนลด 20 บาท</p>
+                    </div>
+                    <div class="p-3 bg-gray-50 rounded-xl border border-gray-100 text-center">
+                        <span class="text-xs bg-emerald-600 text-white px-2 py-0.5 rounded-full font-bold">30 แต้ม</span>
+                        <p class="text-sm font-semibold mt-2 text-gray-700">รับฟรี เครื่องดื่ม 1 แก้ว</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ขั้นตอนง่ายๆ -->
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+                <h3 class="font-semibold text-gray-800 mb-3 text-sm">ร่วมรักษ์โลกง่ายๆ แค่ 3 ขั้นตอน</h3>
+                <div class="space-y-2 text-xs text-gray-600">
+                    <div class="flex items-center space-x-3 p-2 bg-gray-50 rounded-lg"><b class="bg-emerald-100 text-emerald-700 w-5 h-5 rounded-full flex items-center justify-center">1</b> <span>พกแก้วส่วนตัวทุกครั้งที่ซื้อเครื่องดื่ม</span></div>
+                    <div class="flex items-center space-x-3 p-2 bg-gray-50 rounded-lg"><b class="bg-emerald-100 text-emerald-700 w-5 h-5 rounded-full flex items-center justify-center">2</b> <span>สแกน QR Code ที่ร้านค้าเพื่อรับแต้ม</span></div>
+                    <div class="flex items-center space-x-3 p-2 bg-gray-50 rounded-lg"><b class="bg-emerald-100 text-emerald-700 w-5 h-5 rounded-full flex items-center justify-center">3</b> <span>สะสมแต้มครบแลกของรางวัลฟรี</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= หน้าที่ 2: สแกนรับแต้ม (Scan) ================= -->
+        <section id="page-scan" class="hidden space-y-4 text-center">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <h2 class="text-lg font-bold text-gray-800 mb-1">สแกน QR Code ประจำจุดบริการ</h2>
+                <p class="text-xs text-gray-500 mb-6">กรุณาส่องกล้องไปยังคิวอาร์โค้ดที่ตั้งอยู่เคาน์เตอร์ร้านค้าเพื่อรับ 1 แต้ม</p>
+                
+                <!-- กล่องจำลองช่องสแกนกล้อง -->
+                <div class="w-64 h-64 mx-auto bg-gray-900 rounded-2xl relative flex flex-col items-center justify-center border-4 border-emerald-500 overflow-hidden shadow-inner">
+                    <div class="absolute inset-4 border-2 border-dashed border-white/30 rounded-lg"></div>
+                    <i class="fa-solid fa-qrcode text-6xl text-white/20 mb-2"></i>
+                    <span class="text-xs text-white/50 z-10">จำลองระนาบกล้องถ่ายรูป...</span>
+                    <!-- เส้นเลเซอร์วิ่งสแกน -->
+                    <div class="absolute top-0 left-0 w-full h-1 bg-emerald-400 shadow-[0_0_10px_#34d399] animate-bounce" style="animation-duration: 2s;"></div>
+                </div>
+
+                <p class="text-xs text-red-500 mt-4"><i class="fa-solid fa-circle-info"></i> ป้องกันการทุจริต: สแกนได้เฉพาะบริเวณโรงงานเท่านั้น</p>
+                
+                <!-- ปุ่มจำลองการทำรายการสำเร็จเพื่อทดสอบ -->
+                <button onclick="simulateScan()" class="mt-6 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl transition shadow-md">
+                    [เดโม] กดเพื่อจำลองการสแกนสำเร็จ (+1 แต้ม)
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= หน้าที่ 3: แลกรางวัล (Rewards) ================= -->
+        <section id="page-rewards" class="hidden space-y-4">
+            <h2 class="text-lg font-bold text-gray-800 px-1">ของรางวัลที่มีสิทธิ์แลก</h2>
+            
+            <!-- ชิ้นที่ 1 -->
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-16 h-16 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600 text-2xl border border-emerald-100">
+                        <i class="fa-solid fa-ticket"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-800 text-sm">คูปองส่วนลดเครื่องดื่ม 20.-</h3>
+                        <p class="text-xs text-gray-500 mt-0.5">ใช้ได้กับร้านค้าสวัสดิการทุกร้าน</p>
+                        <span class="inline-block text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md mt-1">ใช้ 10 แต้ม</span>
+                    </div>
+                </div>
+                <button onclick="redeemReward(10, 'คูปองส่วนลด 20 บาท')" class="bg-emerald-600 text-white text-xs font-semibold px-4 py-2 rounded-lg shadow-sm hover:bg-emerald-700">แลกรับ</button>
+            </div>
+
+            <!-- ชิ้นที่ 2 -->
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-16 h-16 bg-amber-50 rounded-xl flex items-center justify-center text-amber-600 text-2xl border border-amber-100">
+                        <i class="fa-solid fa-mug-hot"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-800 text-sm">รับฟรี เครื่องดื่ม 1 แก้ว</h3>
+                        <p class="text-xs text-gray-500 mt-0.5">เลือกเมนูร้อน/เย็นฟรี ณ จุดบริการ</p>
+                        <span class="inline-block text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md mt-1">ใช้ 30 แต้ม</span>
+                    </div>
+                </div>
+                <button onclick="redeemReward(30, 'เครื่องดื่มฟรี 1 แก้ว')" class="bg-gray-300 text-gray-500 text-xs font-semibold px-4 py-2 rounded-lg cursor-not-allowed" disabled>แต้มไม่พอ</button>
+            </div>
+        </section>
+
+        <!-- ================= หน้าที่ 4: ลีดเดอร์บอร์ด (Leaderboard) ================= -->
+        <section id="page-leaderboard" class="hidden space-y-4">
+            <div class="bg-gradient-to-b from-amber-500 to-amber-600 text-white p-4 rounded-2xl text-center shadow-md">
+                <i class="fa-solid fa-trophy text-4xl text-yellow-300 mb-1"></i>
+                <h2 class="text-lg font-bold">อันดับนักอนุรักษ์ยอดเยี่ยม</h2>
+                <p class="text-xs text-amber-100">ประจำเดือนมิถุนายน 2026</p>
+            </div>
+
+            <!-- ตารางรายชื่อ Top 3 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden text-sm">
+                <div class="flex items-center p-3 border-b border-gray-50 bg-yellow-50/50">
+                    <span class="w-8 text-center font-bold text-amber-600 text-lg"><i class="fa-solid fa-medal"></i>1</span>
+                    <div class="w-8 h-8 rounded-full bg-gray-200 mr-3 flex items-center justify-center text-xs font-bold text-gray-600">สม</div>
+                    <div class="flex-1">
+                        <p class="font-semibold text-gray-800">สมชาย ยอดรักโลก (แผนกผลิต)</p>
+                    </div>
+                    <span class="font-bold text-emerald-600">42 ครั้ง</span>
+                </div>
+
+                <div class="flex items-center p-3 border-b border-gray-50 bg-gray-50/50">
+                    <span class="w-8 text-center font-bold text-slate-400 text-lg"><i class="fa-solid fa-medal"></i>2</span>
+                    <div class="w-8 h-8 rounded-full bg-gray-200 mr-3 flex items-center justify-center text-xs font-bold text-gray-600">นป</div>
+                    <div class="flex-1">
+                        <p class="font-semibold text-gray-800">นภา ประดับดาว (แผนกคลังสินค้า)</p>
+                    </div>
+                    <span class="font-bold text-emerald-600">38 ครั้ง</span>
+                </div>
+
+                <div class="flex items-center p-3 border-b border-gray-50 bg-orange-50/30">
+                    <span class="w-8 text-center font-bold text-orange-400 text-lg"><i class="fa-solid fa-medal"></i>3</span>
+                    <div class="w-8 h-8 rounded-full bg-gray-200 mr-3 flex items-center justify-center text-xs font-bold text-gray-600">วิ</div>
+                    <div class="flex-1">
+                        <p class="font-semibold text-gray-800">วิชัย ใจซื่อ (แผนกวิศวกรรม)</p>
+                    </div>
+                    <span class="font-bold text-emerald-600">35 ครั้ง</span>
+                </div>
+
+                <!-- ตำแหน่งจำลองของผู้ใช้งานเอง -->
+                <div class="flex items-center p-3 bg-emerald-50 border-t-2 border-emerald-200">
+                    <span class="w-8 text-center font-bold text-emerald-700">14</span>
+                    <div class="w-8 h-8 rounded-full bg-emerald-600 text-white mr-3 flex items-center justify-center text-xs font-bold">คุณ</div>
+                    <div class="flex-1">
+                        <p class="font-bold text-emerald-900">กิร์ติ ขนันเนือง (คุณ)</p>
+                    </div>
+                    <span class="font-bold text-emerald-700"><span id="board-user-count">12</span> ครั้ง</span>
+                </div>
+            </div>
+            <p class="text-center text-[11px] text-gray-400">*อันดับ 1-3 ประจำเดือน จะได้รับกล่องรางวัลพิเศษและเกียรติบัตรจากผู้บริหาร</p>
+        </section>
+
+    </main>
+
+    <!-- ================= แถบเมนูด้านล่าง (Bottom Navigation Bar) ================= -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-[0_-2px_10px_rgba(0,0,0,0.05)] z-50">
+        <div class="max-w-md mx-auto flex justify-around py-2">
+            <!-- ปุ่มหน้าแรก -->
+            <button onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center space-y-0.5 text-emerald-600 font-semibold transition w-16">
+                <i class="fa-solid fa-house text-lg"></i>
+                <span class="text-[10px]">หน้าแรก</span>
+            </button>
+            <!-- ปุ่มสแกน -->
+            <button onclick="switchTab('scan')" id="nav-scan" class="flex flex-col items-center space-y-0.5 text-gray-400 hover:text-emerald-600 transition w-16">
+                <i class="fa-solid fa-camera text-lg"></i>
+                <span class="text-[10px]">สแกนรับแต้ม</span>
+            </button>
+            <!-- ปุ่มแลกของรางวัล -->
+            <button onclick="switchTab('rewards')" id="nav-rewards" class="flex flex-col items-center space-y-0.5 text-gray-400 hover:text-emerald-600 transition w-16">
+                <i class="fa-solid fa-gift text-lg"></i>
+                <span class="text-[10px]">แลกรางวัล</span>
+            </button>
+            <!-- ปุ่มบอร์ดคนเก่ง -->
+            <button onclick="switchTab('leaderboard')" id="nav-leaderboard" class="flex flex-col items-center space-y-0.5 text-gray-400 hover:text-emerald-600 transition w-16">
+                <i class="fa-solid fa-ranking-star text-lg"></i>
+                <span class="text-[10px]">อันดับ</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ================= ระบบ Logic ควบคุมแอปพลิเคชัน (JavaScript) ================= -->
+    <script>
+        // ตัวแปรเก็บข้อมูลแต้มจำลอง
+        let currentPoints = 12;
+
+        // ฟังก์ชันสลับการแสดงผลหน้าจอ
+        function switchTab(tabId) {
+            // ซ่อนทุกหน้าจอหลัก
+            document.getElementById('page-home').classList.add('hidden');
+            document.getElementById('page-scan').classList.add('hidden');
+            document.getElementById('page-rewards').classList.add('hidden');
+            document.getElementById('page-leaderboard').classList.add('hidden');
+
+            // แสดงหน้าจอที่เลือก
+            document.getElementById(`page-${tabId}`).classList.remove('hidden');
+
+            // รีเซ็ตสีไอคอนเมนูด้านล่างให้เป็นสีเทาทั้งหมด
+            const navIds = ['home', 'scan', 'rewards', 'leaderboard'];
+            navIds.forEach(id => {
+                const navBtn = document.getElementById(`nav-${id}`);
+                navBtn.classList.remove('text-emerald-600', 'font-semibold');
+                navBtn.classList.add('text-gray-400');
+            });
+
+            // ไฮไลท์ปุ่มเมนูที่กำลังเปิดใช้งาน
+            const activeNav = document.getElementById(`nav-${tabId}`);
+            activeNav.classList.remove('text-gray-400');
+            activeNav.classList.add('text-emerald-600', 'font-semibold');
+        }
+
+        // ฟังก์ชันจำลองเมื่อพนักงานทำการสแกนคิวอาร์โค้ดสำเร็จ
+        function simulateScan() {
+            currentPoints += 1;
+            updatePointsDisplay();
+            alert('🎉 สแกนสำเร็จ! ขอบคุณที่ร่วมลดขยะพลาสติก คุณได้รับ +1 แต้มสะสม');
+            switchTab('home'); // สลับกลับไปหน้าแรกเพื่อดูผลแต้ม
+        }
+
+        // ฟังก์ชันการแลกของรางวัล
+        function redeemReward(cost, rewardName) {
+            if (currentPoints >= cost) {
+                currentPoints -= cost;
+                updatePointsDisplay();
+                alert(`🎁 แลกรับ "${rewardName}" สำเร็จแล้ว! ระบบหักแต้มเรียบร้อย กรุณาแสดงหน้านี้กับเจ้าหน้าที่เพื่อรับรางวัล`);
+            } else {
+                alert('❌ แต้มสะสมของคุณไม่เพียงพอสำหรับของรางวัลชิ้นนี้');
+            }
+        }
+
+        // ฟังก์ชันอัปเดตการแสดงผลตัวเลขแต้มในทุกๆ จุดของหน้าจอ
+        function updatePointsDisplay() {
+            document.getElementById('user-points').innerText = currentPoints;
+            document.getElementById('board-user-count').innerText = currentPoints;
+        }
+    </script>
+</body>
+</html>
